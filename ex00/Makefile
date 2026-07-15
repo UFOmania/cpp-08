@@ -5,12 +5,12 @@ obj = $(src:.cpp=.o)
 flags = -Wall -Wextra -Werror -std=c++98
 
 all: $(NAME)
+
 $(NAME): $(obj)
 	c++ $(flags) $(obj) -o $@
 
 %.o: %.cpp	easyfind.hpp
 	c++ $(flags) -c $< -o $@
-
 
 clean:
 	rm -f $(obj)

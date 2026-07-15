@@ -5,6 +5,7 @@ obj = $(src:.cpp=.o)
 flags = -Wall -Wextra -Werror -std=c++98
 
 all: $(NAME)
+
 $(NAME): $(obj)
 	c++ $(flags) $(obj) -o $@
 

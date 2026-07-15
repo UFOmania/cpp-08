@@ -5,11 +5,7 @@
 
 template <typename T>
 class MutantStack : public std::stack<T>
-{
-    private:
-        // std::iterator<T> _top;
-        // std::iterator<T> _buttom;
-        
+{       
     public:
         ~MutantStack();
         MutantStack();

@@ -5,14 +5,15 @@
 #include <iostream>
 #include <algorithm>
 #include <limits>
+#include <exception>
 
 
 class Span
 {
-    std::vector<int> _data;
-    unsigned int _size;
-
-
+    private:
+        std::vector<int> _data;
+        unsigned int _size;
+    
     public:
         ~Span();
         Span();
@@ -21,20 +22,17 @@ class Span
         Span &operator=(const Span &);
 
         void addNumber(int);
+
         template <typename T>
         void addNumbers(T begin, T end)
         {
             if (_data.size() + std::distance(begin, end) > _size)
-                throw std::overflow_error("span can't hold the elements array");
-            while (begin != end)
-            {
-                _data.push_back(*begin);
-                ++begin;
-            }
+                throw std::range_error("span can't hold the elements array");
+            _data.insert(_data.end(), begin, end);
+    
         }
-        int shortestSpan();
-        int longestSpan();
-        void put();
+        ssize_t shortestSpan();
+        ssize_t longestSpan();
 };
 
 #endif

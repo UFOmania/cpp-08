@@ -9,12 +9,12 @@ Span::Span(unsigned int N) : _size(N){
 Span::Span(const Span & s) : _size(s._size) {
     *this = s;
 }
-Span &Span::operator=(const Span & s){
-    if (this == &s)
+Span &Span::operator=(const Span & span){
+    if (this == &span)
         return *this;
     _data.clear();
-    _data = s._data;
-    _size = s._size;
+    _data = span._data;
+    _size = span._size;
     return *this;
 }
 
@@ -24,30 +24,25 @@ void Span::addNumber(int n){
     _data.push_back(n);
 }
 
-int Span::shortestSpan(){
-    if (_data.size() < 2)
-        throw std::exception();
+ssize_t Span::shortestSpan(){
+    if (_data.size() <= 1)
+        throw std::range_error("Span must be at least of two elements");
     Span sp = *this;
     std::sort(sp._data.begin(), sp._data.end());
-    int shortest = std::numeric_limits<int>::max();
+    ssize_t shortest = std::numeric_limits<ssize_t>::max();
     for(std::vector<int>::iterator it = sp._data.begin() + 1; it != sp._data.end() ; ++it)
     {
-        if (*it - *(it - 1) < shortest && *it - *(it - 1) >= 0)
-            shortest = (*it - *(it - 1));
+        ssize_t value = static_cast<ssize_t>(*it) - *(it - 1);
+        if (value < shortest)
+            shortest = (value);
     }
     return shortest;
 }
-int Span::longestSpan(){
+ssize_t Span::longestSpan(){
     if (_data.size() < 2)
-        throw std::exception();
+        throw std::range_error("Span must be at least of two elements");
     Span sp = *this;
     std::sort(sp._data.begin(), sp._data.end());
-    return *(sp._data.end() - 1) - *sp._data.begin();
-}
-
-
-void Span::put()
-{
-    for(size_t i = 0; i < _data.size(); i++)
-        std::cout << _data[i] << " " << std::endl;
+    ssize_t value = static_cast<ssize_t>(*(sp._data.end() - 1)) - *sp._data.begin();
+    return value;
 }
